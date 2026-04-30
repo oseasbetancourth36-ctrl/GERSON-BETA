@@ -1,0 +1,753 @@
+<head>
+  <!-- ESTA ES LA LÍNEA QUE ARREGLA LOS CARACTERES RAROS -->
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUIS RAMIRES - Solicitud de Compromiso</title>
+  ...
+</head>
+<!-- Se añade la meta etiqueta para que el navegador reconozca el tamaño móvil -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  /* Esto asegura que la pantalla no se estire si no hay registros */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: auto !important;
+  min-height: 0 !important;
+  display: block !important; /* Quita el flex que estira la web */
+}
+
+/* Ajuste para que la tabla de registros no empuje el footer al vacío */
+#vw-admin {
+  min-height: auto !important;
+  padding-bottom: 20px;
+}
+
+/* Tu nuevo Footer Minimalista */
+.rc-footer {
+  text-align: center;
+  padding: 20px 10px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 20px;
+}
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  body {
+    font-family: 'Inter', sans-serif
+  }
+
+  .rc-nav {
+    background: #1e1b4b;
+    color: white;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 12px 12px 0 0
+  }
+
+  .rc-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px
+  }
+
+  .rc-logo-icon {
+    background: white;
+    padding: 6px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center
+  }
+
+  .rc-logo-text {
+    font-weight: 900;
+    font-size: 17px;
+    letter-spacing: -0.5px;
+    font-style: italic;
+    text-transform: uppercase
+  }
+
+  .rc-nav-btns {
+    display: flex;
+    gap: 8px
+  }
+
+  .rc-btn-active {
+    background: white;
+    color: #1e1b4b;
+    border: none;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer
+  }
+
+  .rc-btn-inactive {
+    background: transparent;
+    color: #c7d2fe;
+    border: none;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer
+  }
+
+  .rc-btn-inactive:hover {
+    background: rgba(255, 255, 255, 0.1)
+  }
+
+  .rc-main {
+    background: #f8fafc;
+    padding: 20px;
+    min-height: 500px
+  }
+
+  .rc-card {
+    background: white;
+    border-radius: 24px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08)
+  }
+
+  .rc-card-header {
+    padding: 24px 28px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #eef2ff55
+  }
+
+  .rc-card-header h1 {
+    font-size: 24px;
+    font-weight: 900;
+    color: #1e1b4b;
+    margin-bottom: 4px
+  }
+
+  .rc-card-header p {
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px
+  }
+
+  .rc-form {
+    padding: 28px
+  }
+
+  .rc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px
+  }
+
+  .rc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px
+  }
+
+  .rc-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px
+  }
+
+  .rc-input {
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    width: 100%;
+    font-family: inherit;
+    color: #1e293b;
+    transition: border-color .2s
+  }
+
+  .rc-input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px #eef2ff
+  }
+
+  .rc-input::placeholder {
+    font-weight: 400;
+    color: #cbd5e1
+  }
+
+  .rc-textarea {
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    width: 100%;
+    font-family: inherit;
+    resize: none;
+    color: #1e293b;
+    transition: border-color .2s
+  }
+
+  .rc-textarea:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px #eef2ff
+  }
+
+  .rc-textarea::placeholder {
+    font-weight: 400;
+    color: #cbd5e1
+  }
+
+  .rc-terms {
+    background: #0f172a;
+    color: #94a3b8;
+    border-radius: 16px;
+    padding: 20px;
+    height: 180px;
+    overflow-y: auto;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    border-bottom: 4px solid #4f46e5
+  }
+
+  .rc-terms h3 {
+    color: white;
+    font-weight: 900;
+    font-size: 13px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-style: italic
+  }
+
+  .rc-terms-item {
+    color: #6d7faa;
+    font-weight: 700;
+    font-size: 10px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2px;
+    margin-top: 10px
+  }
+
+  .rc-check-row {
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 16px
+  }
+
+  .rc-check-row input {
+    width: 20px;
+    height: 20px;
+    accent-color: #4f46e5;
+    cursor: pointer;
+    margin-top: 1px;
+    flex-shrink: 0
+  }
+
+  .rc-check-row label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e1b4b;
+    cursor: pointer;
+    line-height: 1.5
+  }
+
+  .rc-submit {
+    width: 100%;
+    background: #4f46e5;
+    color: white;
+    padding: 18px;
+    border-radius: 16px;
+    font-weight: 900;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background .2s;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3)
+  }
+
+  .rc-submit:hover {
+    background: #4338ca
+  }
+
+  .rc-submit:disabled {
+    background: #c7d2fe;
+    cursor: not-allowed;
+    box-shadow: none
+  }
+
+  .rc-footer {
+    text-align: center;
+    padding: 20px;
+    opacity: .4
+  }
+
+  .rc-footer p {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 1px;
+    font-style: italic
+  }
+
+  .rc-success {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    min-height: 400px
+  }
+
+  .rc-success-card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+    border: 1px solid #e0f2fe;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06)
+  }
+
+  .rc-check-circle {
+    background: #dcfce7;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px
+  }
+
+  .rc-admin {
+    display: none;
+    padding: 0
+  }
+
+  .rc-admin-header {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04)
+  }
+
+  .rc-record {
+    background: white;
+    padding: 18px 20px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 12px
+  }
+
+  .rc-record-accent {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #6366f1
+  }
+
+  .rc-record-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-left: 12px
+  }
+
+  .rc-rec-label {
+    font-size: 10px;
+    font-weight: 900;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 3px
+  }
+
+  .rc-rec-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b
+  }
+
+  .rc-del {
+    background: #fff1f2;
+    color: #fca5a5;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    transition: color .2s
+  }
+
+  .rc-del:hover {
+    color: #ef4444
+  }
+
+  .view-hidden {
+    display: none
+  }
+
+  .scrollbar-custom::-webkit-scrollbar {
+    width: 5px
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-track {
+    background: #1e293b
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    background: #4f46e5;
+    border-radius: 99px
+  }
+
+  @media (max-width: 768px) {
+    .rc-nav {
+      border-radius: 0;
+      padding: 12px;
+    }
+
+    .rc-logo-text {
+      font-size: 14px;
+    }
+
+    .rc-main {
+      padding: 10px;
+    }
+
+    .rc-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .rc-card-header {
+      padding: 20px;
+    }
+
+    .rc-form {
+      padding: 20px;
+    }
+
+    .rc-record-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .rc-admin-header {
+      flex-direction: column;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .rc-admin-header div {
+      text-align: center !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .rc-record-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .rc-submit {
+      font-size: 14px;
+      padding: 16px;
+    }
+  }
+</style>
+
+<div style="border-radius:12px;overflow:hidden;border:1px solid #e2e8f0">
+  <div class="rc-nav">
+    <div class="rc-logo">
+      <div class="rc-logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e1b4b" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <line x1="2" y1="10" x2="22" y2="10" />
+        </svg>
+      </div>
+      <span class="rc-logo-text">LUIS RAMIRES</span>
+    </div>
+    <div class="rc-nav-btns">
+      <button class="rc-btn-active" id="nb-form" onclick="showView('form')">Registro</button>
+      <button class="rc-btn-inactive" id="nb-admin" onclick="showView('admin')">Admin Panel</button>
+    </div>
+  </div>
+
+  <div class="rc-main">
+    <!-- VISTA FORM -->
+    <div id="vw-form">
+      <div class="rc-card">
+        <div class="rc-card-header">
+          <h1>Solicitud de Compromiso</h1>
+          <p>Gestión Financiera Responsable</p>
+        </div>
+        <div class="rc-form">
+          <div class="rc-grid">
+            <div class="rc-field">
+              <span class="rc-label">Número de ID</span>
+              <input class="rc-input" type="text" placeholder="Cédula / Documento" id="f-id">
+            </div>
+            <div class="rc-field">
+              <span class="rc-label">Celular</span>
+              <input class="rc-input" type="tel" placeholder="Número Móvil" id="f-phone">
+            </div>
+            <div class="rc-field" style="grid-column: 1 / -1">
+              <span class="rc-label">NOMBRE COMPLETO</span>
+              <input class="rc-input" type="text" placeholder="NOMBRES Y APELLIDOS" id="f-fn">
+            </div>
+          </div>
+          <div class="rc-field" style="margin-bottom:16px">
+            <span class="rc-label">Domicilio Completo</span>
+            <textarea class="rc-textarea" rows="3" placeholder="Calle, número, sector y referencias..."
+              id="f-addr"></textarea>
+          </div>
+          <div class="rc-terms scrollbar-custom">
+            <h3>Términos y Condiciones</h3>
+            <p>1. Compromiso Financiero:</span> El solicitante declara bajo fe de juramento que busca una relación
+              crediticia basada en la honestidad y la puntualidad, aceptando las condiciones de retorno establecidas por
+              LUIS RAMIRES.</p>
+
+            <p><span class="text-indigo-400 font-bold uppercase block mb-1">2. Privacidad y Confidencialidad
+                (NDA):</span> Toda la información proporcionada es confidencial. El solicitante se compromete a no
+              divulgar estrategias de pago, tasas o conversaciones internas con el personal de LUIS RAMIRES a terceros.
+            </p>
+
+            <p><span class="text-indigo-400 font-bold uppercase block mb-1">3. Veracidad de la Información:</span> El
+              firmante certifica que los datos suministrados (ID, Teléfono y Dirección) son reales y vigentes. El
+              suministro de información falsa anulará cualquier solicitud de inmediato.</p>
+
+            <p><span class="text-indigo-400 font-bold uppercase block mb-1">4. Verificación Domiciliaria:</span> El
+              solicitante autoriza expresamente a LUIS RAMIRES a realizar visitas o verificaciones en el domicilio
+              indicado para constatar la veracidad de los datos y asegurar la gestión del compromiso.</p>
+
+            <p><span class="text-indigo-400 font-bold uppercase block mb-1">5. Autorización de Comunicación:</span> Se
+              autoriza a LUIS RAMIRES a contactar al solicitante vía WhatsApp, SMS o llamadas telefónicas para gestiones
+              de cobranza, recordatorios de pago o actualizaciones de servicio.</p>
+
+            <p><span class="text-indigo-400 font-bold uppercase block mb-1">6. Gestión de Cobro:</span> En caso de
+              incumplimiento de las fechas pactadas, el solicitante acepta que LUIS RAMIRES inicie las gestiones
+              administrativas necesarias para la recuperación del capital, incluyendo visitas de seguimiento.</p>
+
+            <p><span class="text-indigo-400 font-bold uppercase block mb-1">7. Cesión de Datos:</span> Aunque la
+              información es privada, en caso de mora prolongada, el solicitante acepta que sus datos puedan ser
+              transferidos a burós de crédito o agencias de recuperación especializadas.</p>
+
+            <p><span class="text-indigo-400 font-bold uppercase block mb-1">8. Responsabilidad Individual:</span> El
+              compromiso es personal e intransferible. La obligación de pago subsiste independientemente de cambios en
+              la situación laboral o económica del solicitante.</p>
+
+            <p><span class="text-indigo-400 font-bold uppercase block mb-1">9. Jurisdicción:</span> Para cualquier
+              disputa legal, las partes se someten a la jurisdicción y leyes vigentes en el territorio de operación de
+              la oficina administrativa de LUIS RAMIRES correspondiente.</p>
+
+            <p><span class="text-indigo-400 font-bold uppercase block mb-1">10. Firma Electrónica:</span> Al marcar la
+              casilla de aceptación y presionar "Enviar", el solicitante reconoce que esta acción constituye una firma
+              electrónica con plena validez legal y vinculante.</p>
+          </div>
+        </div>
+        <div class="rc-check-row">
+          <input type="checkbox" id="f-accept">
+          <label for="f-accept">Confirmo que acepto los términos de LUIS RAMIRES.</label>
+        </div>
+        <button class="rc-submit" id="f-submit" onclick="submitForm()">
+          <span id="btn-lbl">Firmar y Enviar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISTA ADMIN -->
+  <div id="vw-admin" style="display:none">
+    <div class="rc-admin-header">
+      <div>
+        <div style="font-size:18px;font-weight:900;color:#1e293b;text-transform:uppercase">Central de Registros</div>
+        <p style="font-size:11px;color:#94a3b8">Admin LUIS RAMIRES</p>
+      </div>
+      <div>
+        <span id="rec-count" style="font-size:32px;font-weight:900;color:#4f46e5">0</span>
+        <p style="font-size:10px;color:#94a3b8">Total Clientes</p>
+      </div>
+    </div>
+    <div id="rec-list"></div>
+  </div>
+
+  <!-- VISTA ÉXITO -->
+  <div id="vw-success"
+    style="display:none;flex-direction:column;align-items:center;justify-content:center;padding:40px">
+    <div class="rc-success-card">
+      <div class="rc-check-circle">✓</div>
+      <h2>¡Recibido!</h2>
+      <p>Su información ha sido enviada con éxito.</p>
+      <button onclick="showView('form')"
+        style="width:100%;background:#4f46e5;color:white;padding:14px;border-radius:12px;border:none;cursor:pointer">Nuevo
+        Registro</button>
+    </div>
+  </div>
+</div>
+
+<div class="rc-footer">
+  <p>SISTEMA DE GESTION — TODOS LOS DERECHOS RESERVADOS © 2026 powered by GERSON BETANCO</p>
+</div>
+</div>
+
+<!-- LIBRERÍAS DE FIREBASE -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+
+  // !!! REEMPLAZA ESTO CON TUS DATOS DE FIREBASE !!!
+  const firebaseConfig = {
+    apiKey: "AIzaSyDHeNiMHvh4GmuQ-dWoYPnZ-Sh-a6_uHmQ",
+    authDomain: "ramicreditapp.firebaseapp.com",
+    projectId: "ramicreditapp",
+    storageBucket: "ramicreditapp.firebasestorage.app",
+    messagingSenderId: "498641814325",
+    appId: "1:498641814325:web:eba74bb65983087778027c",
+    measurementId: "G-WYH2N7DB0S"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // --- FUNCIÓN ENVIAR (A FIREBASE) ---
+  window.submitForm = async () => {
+    const idValue = document.getElementById('f-id').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const fn = document.getElementById('f-fn').value.trim();
+    const addr = document.getElementById('f-addr').value.trim();
+    const acc = document.getElementById('f-accept').checked;
+
+    if (!idValue || !phone || !fn || !addr) return alert('Completa todos los campos');
+    if (!acc) return alert('Debes aceptar los términos');
+
+    const btn = document.getElementById('f-submit');
+    const lbl = document.getElementById('btn-lbl');
+    btn.disabled = true;
+    lbl.innerText = 'Enviando...';
+
+    try {
+      await addDoc(collection(db, "solicitudes"), {
+        id: idValue,
+        name: fn,
+        phone: phone,
+        address: addr,
+        timestamp: Date.now() // Para ordenar
+      });
+
+      // Resetear campos
+      document.getElementById('f-id').value = '';
+      document.getElementById('f-phone').value = '';
+      document.getElementById('f-fn').value = '';
+      document.getElementById('f-addr').value = '';
+      document.getElementById('f-accept').checked = false;
+
+      window.showView('success');
+    } catch (e) {
+      alert("Error: " + e.message);
+    }
+    btn.disabled = false;
+    lbl.innerText = 'Firmar y Enviar';
+  };
+
+  // --- FUNCIÓN CAMBIAR VISTA (CON CONTRASEÑA) ---
+  window.showView = (v) => {
+    if (v === 'admin') {
+      const pass = prompt("Acceso Restringido. Ingrese Contraseña:");
+      if (pass !== "RAMI2026") return; // <--- AQUÍ CAMBIAS TU CONTRASEÑA
+    }
+
+    document.getElementById('vw-form').style.display = v === 'form' ? 'block' : 'none';
+    document.getElementById('vw-admin').style.display = v === 'admin' ? 'block' : 'none';
+    document.getElementById('vw-success').style.display = v === 'success' ? 'flex' : 'none';
+
+    const bf = document.getElementById('nb-form');
+    const ba = document.getElementById('nb-admin');
+    bf.className = v === 'form' ? 'rc-btn-active' : 'rc-btn-inactive';
+    ba.className = v === 'admin' ? 'rc-btn-active' : 'rc-btn-inactive';
+  };
+
+  // --- ESCUCHAR FIREBASE (TIEMPO REAL) ---
+  const q = query(collection(db, "solicitudes"), orderBy("timestamp", "desc"));
+  onSnapshot(q, (snapshot) => {
+    const list = [];
+    snapshot.forEach((doc) => list.push({ ...doc.data(), docId: doc.id }));
+    renderRecords(list);
+  });
+
+  window.renderRecords = (list) => {
+    const el = document.getElementById('rec-list');
+    document.getElementById('rec-count').innerText = list.length;
+
+    if (list.length === 0) {
+      el.innerHTML = '<p style="text-align:center;padding:20px;color:#94a3b8">No hay registros aún.</p>';
+      return;
+    }
+
+    el.innerHTML = list.map(r => `
+      <div class="rc-record">
+        <div class="rc-record-accent"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="rc-record-grid" style="flex:1">
+            <div><span class="rc-rec-label">ID</span><span class="rc-rec-val">${r.id}</span></div>
+            <div><span class="rc-rec-label">Nombre</span><span class="rc-rec-val">${r.name}</span></div>
+            <div><span class="rc-rec-label">Celular</span><span class="rc-rec-val">${r.phone}</span></div>
+            <div><span class="rc-rec-label">Domicilio</span><span class="rc-rec-val" style="font-size:10px">${r.address}</span></div>
+          </div>
+          <button class="rc-del" onclick="deleteRec('${r.docId}')">✕</button>
+        </div>
+      </div>`).join('');
+  };
+
+  window.deleteRec = async (id) => {
+    if (confirm('¿Eliminar este registro permanentemente?')) {
+      await deleteDoc(doc(db, "solicitudes", id));
+    }
+  };
+</script>
